@@ -1,0 +1,552 @@
+{
+  "models\\q_learning\\seed_1024.npz": {
+    "sha256": "361a7548a322929aaedcae2d434f352dbb65e0aef12d1fc8b6a80b11b57b93c6",
+    "arrays": {
+      "algorithm": {
+        "shape": [],
+        "dtype": "<U10"
+      },
+      "actions_json": {
+        "shape": [],
+        "dtype": "<U12"
+      },
+      "states_json": {
+        "shape": [],
+        "dtype": "<U3285"
+      },
+      "q_matrix": {
+        "shape": [
+          658,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "metadata_json": {
+        "shape": [],
+        "dtype": "<U223"
+      },
+      "policy": {
+        "shape": [
+          1152
+        ],
+        "dtype": "int64"
+      },
+      "v_table": {
+        "shape": [
+          1152
+        ],
+        "dtype": "float64"
+      }
+    }
+  },
+  "models\\q_learning\\seed_123.npz": {
+    "sha256": "e280f5eff1547a803c5cb4d4ccd20c97865aa9288f02582f24102f283b2aaf8d",
+    "arrays": {
+      "algorithm": {
+        "shape": [],
+        "dtype": "<U10"
+      },
+      "actions_json": {
+        "shape": [],
+        "dtype": "<U12"
+      },
+      "states_json": {
+        "shape": [],
+        "dtype": "<U3262"
+      },
+      "q_matrix": {
+        "shape": [
+          656,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "metadata_json": {
+        "shape": [],
+        "dtype": "<U223"
+      },
+      "policy": {
+        "shape": [
+          1152
+        ],
+        "dtype": "int64"
+      },
+      "v_table": {
+        "shape": [
+          1152
+        ],
+        "dtype": "float64"
+      }
+    }
+  },
+  "models\\q_learning\\seed_256.npz": {
+    "sha256": "22df1cb2dd7bf8d0d1b75eb21d6390d1c8eb00a9dea276a9b1eb4905b9749007",
+    "arrays": {
+      "algorithm": {
+        "shape": [],
+        "dtype": "<U10"
+      },
+      "actions_json": {
+        "shape": [],
+        "dtype": "<U12"
+      },
+      "states_json": {
+        "shape": [],
+        "dtype": "<U3262"
+      },
+      "q_matrix": {
+        "shape": [
+          655,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "metadata_json": {
+        "shape": [],
+        "dtype": "<U222"
+      },
+      "policy": {
+        "shape": [
+          1152
+        ],
+        "dtype": "int64"
+      },
+      "v_table": {
+        "shape": [
+          1152
+        ],
+        "dtype": "float64"
+      }
+    }
+  },
+  "models\\q_learning\\seed_42.npz": {
+    "sha256": "fff656aee86020681a07e18b015ccf817b033b9a7e8a90d521468faf42db6557",
+    "arrays": {
+      "algorithm": {
+        "shape": [],
+        "dtype": "<U10"
+      },
+      "actions_json": {
+        "shape": [],
+        "dtype": "<U12"
+      },
+      "states_json": {
+        "shape": [],
+        "dtype": "<U3414"
+      },
+      "q_matrix": {
+        "shape": [
+          685,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "metadata_json": {
+        "shape": [],
+        "dtype": "<U221"
+      },
+      "policy": {
+        "shape": [
+          1152
+        ],
+        "dtype": "int64"
+      },
+      "v_table": {
+        "shape": [
+          1152
+        ],
+        "dtype": "float64"
+      }
+    }
+  },
+  "models\\q_learning\\seed_512.npz": {
+    "sha256": "6272576800119935289e8d2bf0b06c386f8e073ff57e7294865d12d09d68d686",
+    "arrays": {
+      "algorithm": {
+        "shape": [],
+        "dtype": "<U10"
+      },
+      "actions_json": {
+        "shape": [],
+        "dtype": "<U12"
+      },
+      "states_json": {
+        "shape": [],
+        "dtype": "<U3376"
+      },
+      "q_matrix": {
+        "shape": [
+          678,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "metadata_json": {
+        "shape": [],
+        "dtype": "<U223"
+      },
+      "policy": {
+        "shape": [
+          1152
+        ],
+        "dtype": "int64"
+      },
+      "v_table": {
+        "shape": [
+          1152
+        ],
+        "dtype": "float64"
+      }
+    }
+  },
+  "models\\reinforce\\seed_1024.npz": {
+    "sha256": "5798e5078adc7fc95fdb7ee8a3cdb530a55aa900f6df7a2f2b1ce78fd18bae71",
+    "arrays": {
+      "algorithm": {
+        "shape": [],
+        "dtype": "<U9"
+      },
+      "theta": {
+        "shape": [
+          1152,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "baseline": {
+        "shape": [
+          1152
+        ],
+        "dtype": "float64"
+      },
+      "policy": {
+        "shape": [
+          1152
+        ],
+        "dtype": "int64"
+      },
+      "metadata_json": {
+        "shape": [],
+        "dtype": "<U216"
+      }
+    }
+  },
+  "models\\reinforce\\seed_123.npz": {
+    "sha256": "eda7f6d729bdcd8d47d9ff8821e10b0683ac1dde6d66dca88b379e4f7c83e7fb",
+    "arrays": {
+      "algorithm": {
+        "shape": [],
+        "dtype": "<U9"
+      },
+      "theta": {
+        "shape": [
+          1152,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "baseline": {
+        "shape": [
+          1152
+        ],
+        "dtype": "float64"
+      },
+      "policy": {
+        "shape": [
+          1152
+        ],
+        "dtype": "int64"
+      },
+      "metadata_json": {
+        "shape": [],
+        "dtype": "<U214"
+      }
+    }
+  },
+  "models\\reinforce\\seed_256.npz": {
+    "sha256": "bb94f91ef275020da6001d00a8adc9b64e2be568f8d5e5ac77a3cd998a4722b7",
+    "arrays": {
+      "algorithm": {
+        "shape": [],
+        "dtype": "<U9"
+      },
+      "theta": {
+        "shape": [
+          1152,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "baseline": {
+        "shape": [
+          1152
+        ],
+        "dtype": "float64"
+      },
+      "policy": {
+        "shape": [
+          1152
+        ],
+        "dtype": "int64"
+      },
+      "metadata_json": {
+        "shape": [],
+        "dtype": "<U216"
+      }
+    }
+  },
+  "models\\reinforce\\seed_42.npz": {
+    "sha256": "1622d72d7cb477d1677976d792563a9b2eaf2044efea30adfea9e0e721c859ae",
+    "arrays": {
+      "algorithm": {
+        "shape": [],
+        "dtype": "<U9"
+      },
+      "theta": {
+        "shape": [
+          1152,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "baseline": {
+        "shape": [
+          1152
+        ],
+        "dtype": "float64"
+      },
+      "policy": {
+        "shape": [
+          1152
+        ],
+        "dtype": "int64"
+      },
+      "metadata_json": {
+        "shape": [],
+        "dtype": "<U214"
+      }
+    }
+  },
+  "models\\reinforce\\seed_512.npz": {
+    "sha256": "c2ba70527ca343a4cbaa84e933d88f19e43999bab2d3a06a8a4388a6bda657a5",
+    "arrays": {
+      "algorithm": {
+        "shape": [],
+        "dtype": "<U9"
+      },
+      "theta": {
+        "shape": [
+          1152,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "baseline": {
+        "shape": [
+          1152
+        ],
+        "dtype": "float64"
+      },
+      "policy": {
+        "shape": [
+          1152
+        ],
+        "dtype": "int64"
+      },
+      "metadata_json": {
+        "shape": [],
+        "dtype": "<U216"
+      }
+    }
+  },
+  "models\\value_iteration\\seed_1024.npz": {
+    "sha256": "51b2786277a0eaf04107012b432e257a9d6caee1bde46a52b6ab5cc95eee2208",
+    "arrays": {
+      "algorithm": {
+        "shape": [],
+        "dtype": "<U15"
+      },
+      "policy": {
+        "shape": [
+          1152
+        ],
+        "dtype": "int64"
+      },
+      "v_table": {
+        "shape": [
+          1152
+        ],
+        "dtype": "float64"
+      },
+      "q_table": {
+        "shape": [
+          1152,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "deltas": {
+        "shape": [
+          22
+        ],
+        "dtype": "float64"
+      },
+      "metadata_json": {
+        "shape": [],
+        "dtype": "<U184"
+      }
+    }
+  },
+  "models\\value_iteration\\seed_123.npz": {
+    "sha256": "64bafe3ceec6976839f07e980c1742424146c917338e2b7847ff395509eae6ab",
+    "arrays": {
+      "algorithm": {
+        "shape": [],
+        "dtype": "<U15"
+      },
+      "policy": {
+        "shape": [
+          1152
+        ],
+        "dtype": "int64"
+      },
+      "v_table": {
+        "shape": [
+          1152
+        ],
+        "dtype": "float64"
+      },
+      "q_table": {
+        "shape": [
+          1152,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "deltas": {
+        "shape": [
+          22
+        ],
+        "dtype": "float64"
+      },
+      "metadata_json": {
+        "shape": [],
+        "dtype": "<U182"
+      }
+    }
+  },
+  "models\\value_iteration\\seed_256.npz": {
+    "sha256": "24885cd9cb6ebd920109f25d39f7001d55a3b21493dd7ba463eb4566673578dd",
+    "arrays": {
+      "algorithm": {
+        "shape": [],
+        "dtype": "<U15"
+      },
+      "policy": {
+        "shape": [
+          1152
+        ],
+        "dtype": "int64"
+      },
+      "v_table": {
+        "shape": [
+          1152
+        ],
+        "dtype": "float64"
+      },
+      "q_table": {
+        "shape": [
+          1152,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "deltas": {
+        "shape": [
+          22
+        ],
+        "dtype": "float64"
+      },
+      "metadata_json": {
+        "shape": [],
+        "dtype": "<U183"
+      }
+    }
+  },
+  "models\\value_iteration\\seed_42.npz": {
+    "sha256": "772ba2e3601ace12e5a1d4aef61e510ac8946b2558c5dfd30c97989b0d88267e",
+    "arrays": {
+      "algorithm": {
+        "shape": [],
+        "dtype": "<U15"
+      },
+      "policy": {
+        "shape": [
+          1152
+        ],
+        "dtype": "int64"
+      },
+      "v_table": {
+        "shape": [
+          1152
+        ],
+        "dtype": "float64"
+      },
+      "q_table": {
+        "shape": [
+          1152,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "deltas": {
+        "shape": [
+          22
+        ],
+        "dtype": "float64"
+      },
+      "metadata_json": {
+        "shape": [],
+        "dtype": "<U182"
+      }
+    }
+  },
+  "models\\value_iteration\\seed_512.npz": {
+    "sha256": "8db1e80b1f0174bbe7e7f836fabbe512831835585ac6b419185be33723e326eb",
+    "arrays": {
+      "algorithm": {
+        "shape": [],
+        "dtype": "<U15"
+      },
+      "policy": {
+        "shape": [
+          1152
+        ],
+        "dtype": "int64"
+      },
+      "v_table": {
+        "shape": [
+          1152
+        ],
+        "dtype": "float64"
+      },
+      "q_table": {
+        "shape": [
+          1152,
+          4
+        ],
+        "dtype": "float64"
+      },
+      "deltas": {
+        "shape": [
+          22
+        ],
+        "dtype": "float64"
+      },
+      "metadata_json": {
+        "shape": [],
+        "dtype": "<U183"
+      }
+    }
+  }
+}
