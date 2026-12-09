@@ -1,0 +1,52 @@
+{
+  "diffs": {
+    "unseen_starts": {
+      "description": {
+        "before": "Original deterministic 6x6 Coin Maze environment from fixed start (0, 0) at phase 0.",
+        "after": "Unseen starting-state distribution sampling non-terminal free cells and phases while excluding (0, 0, 0, 0)."
+      },
+      "exclude_original_start": {
+        "before": false,
+        "after": true
+      },
+      "name": {
+        "before": "original",
+        "after": "unseen_starts"
+      },
+      "random_start": {
+        "before": false,
+        "after": true
+      }
+    },
+    "stochastic": {
+      "description": {
+        "before": "Original deterministic 6x6 Coin Maze environment from fixed start (0, 0) at phase 0.",
+        "after": "Stochastic Coin Maze environment with 20% probability of slipping to a different action."
+      },
+      "name": {
+        "before": "original",
+        "after": "stochastic"
+      },
+      "slip_prob": {
+        "before": 0.0,
+        "after": 0.2
+      }
+    },
+    "modified_rewards": {
+      "description": {
+        "before": "Original deterministic 6x6 Coin Maze environment from fixed start (0, 0) at phase 0.",
+        "after": "Modified reward structure with reduced coin reward (2.0 instead of 10.0)."
+      },
+      "name": {
+        "before": "original",
+        "after": "modified_rewards"
+      },
+      "rewards.coin_reward": {
+        "before": 10.0,
+        "after": 2.0
+      }
+    }
+  },
+  "all_variants_checked_against_explicit_allowlist": false,
+  "note": "Checks JSON differences only, not the actual runtime environment behavior."
+}
