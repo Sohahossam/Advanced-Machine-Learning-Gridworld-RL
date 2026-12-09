@@ -1,0 +1,15 @@
+{
+  "name": "unseen_starts",
+  "description": "Unseen starting-state distribution sampling non-terminal free cells and phases while excluding (0, 0, 0, 0).",
+  "max_steps": 100,
+  "random_start": true,
+  "exclude_original_start": true,
+  "slip_prob": 0.0,
+  "rewards": {
+    "step_penalty": -1.0,
+    "wall_penalty": -2.0,
+    "coin_reward": 10.0,
+    "goal_reward": 50.0,
+    "collision_penalty": -50.0
+  }
+}

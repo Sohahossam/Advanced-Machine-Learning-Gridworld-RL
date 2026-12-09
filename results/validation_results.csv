@@ -1,0 +1,12 @@
+algorithm,config,mean_val_reward,val_success_rate,train_time,iterations_or_episodes
+value_iteration,"{""gamma"": 0.99, ""tolerance"": 0.0001}",60.0,1.0,0.0018875999958254397,22
+value_iteration,"{""gamma"": 0.99, ""tolerance"": 1e-06}",60.0,1.0,0.002720799995586276,22
+value_iteration,"{""gamma"": 0.99, ""tolerance"": 1e-08}",60.0,1.0,0.002571400022134185,22
+q_learning,"{""learning_rate"": 0.05, ""discount_factor"": 0.99, ""epsilon"": 1.0, ""epsilon_decay"": 0.999, ""min_epsilon"": 0.05}",60.0,1.0,0.756059066664117,4000
+q_learning,"{""learning_rate"": 0.1, ""discount_factor"": 0.99, ""epsilon"": 1.0, ""epsilon_decay"": 0.999, ""min_epsilon"": 0.05}",60.0,1.0,0.7479602999907607,4000
+q_learning,"{""learning_rate"": 0.15, ""discount_factor"": 0.99, ""epsilon"": 1.0, ""epsilon_decay"": 0.999, ""min_epsilon"": 0.05}",60.0,1.0,0.8608689999867541,4000
+q_learning,"{""learning_rate"": 0.2, ""discount_factor"": 0.99, ""epsilon"": 1.0, ""epsilon_decay"": 0.9995, ""min_epsilon"": 0.05}",60.0,1.0,1.094756666648512,4000
+reinforce,"{""learning_rate"": 0.001, ""use_baseline"": true, ""entropy_coef"": 0.01}",56.666666666666664,1.0,6.4234325333382,4000
+reinforce,"{""learning_rate"": 0.005, ""use_baseline"": true, ""entropy_coef"": 0.01}",56.0,1.0,5.58899013333333,4000
+reinforce,"{""learning_rate"": 0.01, ""use_baseline"": true, ""entropy_coef"": 0.01}",49.666666666666664,1.0,6.385283799997221,4000
+reinforce,"{""learning_rate"": 0.02, ""use_baseline"": true, ""entropy_coef"": 0.005}",11.666666666666666,0.6666666666666666,4.368077533358398,4000

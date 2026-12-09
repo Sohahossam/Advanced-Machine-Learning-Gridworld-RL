@@ -1,0 +1,6 @@
+case_id,algorithm,environment,training_seed,eval_seed,outcome,steps,total_reward,coins_collected,file
+1,q_learning,unseen_starts,42,21005,collision,4,-53.0,0,failure_case_1_q_learning_unseen_starts.json
+2,reinforce,unseen_starts,42,22000,timeout,100,-100.0,0,failure_case_2_reinforce_unseen_starts.json
+3,value_iteration,stochastic,42,120009,collision,11,-50.0,1,failure_case_3_value_iteration_stochastic.json
+4,q_learning,stochastic,42,121002,collision,14,-43.0,2,failure_case_4_q_learning_stochastic.json
+5,reinforce,stochastic,42,122000,collision,18,-51.0,2,failure_case_5_reinforce_stochastic.json

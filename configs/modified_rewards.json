@@ -1,0 +1,15 @@
+{
+  "name": "modified_rewards",
+  "description": "Modified reward structure with reduced coin reward (2.0 instead of 10.0).",
+  "max_steps": 100,
+  "random_start": false,
+  "exclude_original_start": false,
+  "slip_prob": 0.0,
+  "rewards": {
+    "step_penalty": -1.0,
+    "wall_penalty": -2.0,
+    "coin_reward": 2.0,
+    "goal_reward": 50.0,
+    "collision_penalty": -50.0
+  }
+}

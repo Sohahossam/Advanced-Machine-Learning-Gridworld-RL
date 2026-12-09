@@ -19,6 +19,114 @@ class AlgorithmSummary:
     mean_steps: float
 
 
+@dataclass(frozen=True)
+class BetweenSeedSummary:
+    algorithm: str
+    n_seeds: int
+    mean_reward: float
+    between_seed_reward_std: float
+    mean_success_rate: float
+    between_seed_success_std: float
+    mean_steps: float
+    between_seed_steps_std: float
+    mean_training_time: float
+    total_episodes: int
+
+
+def summarize_between_seeds(
+    algorithm: str,
+    experiment: TrainingExperiment,
+) -> BetweenSeedSummary:
+    """Compute between-seed mean and std across independent seed runs."""
+    if not experiment.runs:
+        raise ValueError("experiment must contain at least one run")
+    seed_rewards = [fmean(m.reward for m in run.metrics) for run in experiment.runs]
+    seed_success = [fmean(float(m.success) for m in run.metrics) for run in experiment.runs]
+    seed_steps = [fmean(m.steps for m in run.metrics) for run in experiment.runs]
+    seed_times = [run.training_time for run in experiment.runs]
+    total_episodes = sum(len(run.metrics) for run in experiment.runs)
+    return BetweenSeedSummary(
+        algorithm=algorithm,
+        n_seeds=len(experiment.runs),
+        mean_reward=fmean(seed_rewards),
+        between_seed_reward_std=pstdev(seed_rewards),
+        mean_success_rate=fmean(seed_success),
+        between_seed_success_std=pstdev(seed_success),
+        mean_steps=fmean(seed_steps),
+        between_seed_steps_std=pstdev(seed_steps),
+        mean_training_time=fmean(seed_times),
+        total_episodes=total_episodes,
+    )
+
+
+def compute_convergence_bands(
+    experiment: TrainingExperiment,
+) -> list[dict[str, float | int]]:
+    """Compute per-episode mean and between-seed std bands."""
+    if not experiment.runs:
+        raise ValueError("experiment must contain at least one run")
+    episode_count = len(experiment.runs[0].metrics)
+    if any(len(run.metrics) != episode_count for run in experiment.runs):
+        raise ValueError("all runs must contain the same number of episodes")
+    rows: list[dict[str, float | int]] = []
+    for idx in range(episode_count):
+        ep_metrics = [run.metrics[idx] for run in experiment.runs]
+        rewards = [m.reward for m in ep_metrics]
+        successes = [float(m.success) for m in ep_metrics]
+        mean_r = fmean(rewards)
+        std_r = pstdev(rewards)
+        rows.append(
+            {
+                "episode": idx + 1,
+                "mean_reward": mean_r,
+                "std_reward": std_r,
+                "lower_reward": mean_r - std_r,
+                "upper_reward": mean_r + std_r,
+                "success_rate": fmean(successes),
+                "std_success_rate": pstdev(successes),
+            }
+        )
+    return rows
+
+
+def write_between_seed_summary_csv(
+    path: str | Path,
+    summaries: Sequence[BetweenSeedSummary],
+) -> None:
+    """Export between-seed statistics to CSV."""
+    with Path(path).open("w", newline="", encoding="utf-8") as output:
+        writer = csv.writer(output)
+        writer.writerow(
+            [
+                "algorithm",
+                "n_seeds",
+                "mean_reward",
+                "between_seed_reward_std",
+                "mean_success_rate",
+                "between_seed_success_std",
+                "mean_steps",
+                "between_seed_steps_std",
+                "mean_training_time",
+                "total_episodes",
+            ]
+        )
+        for s in summaries:
+            writer.writerow(
+                [
+                    s.algorithm,
+                    s.n_seeds,
+                    s.mean_reward,
+                    s.between_seed_reward_std,
+                    s.mean_success_rate,
+                    s.between_seed_success_std,
+                    s.mean_steps,
+                    s.between_seed_steps_std,
+                    s.mean_training_time,
+                    s.total_episodes,
+                ]
+            )
+
+
 def compare_algorithms(
     results: Mapping[str, Sequence[EpisodeMetrics] | TrainingExperiment],
 ) -> list[AlgorithmSummary]:

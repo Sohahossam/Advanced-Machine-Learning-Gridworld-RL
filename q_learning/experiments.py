@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import inspect
+import time
 from collections.abc import Callable, Hashable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
@@ -14,6 +15,9 @@ class EpisodeMetrics:
     reward: float
     steps: int
     success: bool
+    coins: int = 0
+    collision: bool = False
+    timeout: bool = False
 
 
 @dataclass
@@ -21,6 +25,8 @@ class SeedRun:
     seed: int
     metrics: list[EpisodeMetrics]
     q_table: dict[Hashable, dict[Hashable, float]]
+    training_time: float = 0.0
+    agent: QLearningAgent | None = None
 
 
 @dataclass
@@ -31,7 +37,7 @@ class TrainingExperiment:
 
 def train_across_seeds(
     env_factory: Callable[[], Any],
-    actions: Sequence[Hashable],
+    actions: Sequence[Hashable] = (0, 1, 2, 3),
     *,
     episodes: int,
     seeds: Sequence[int],
@@ -57,6 +63,7 @@ def train_across_seeds(
         env = env_factory()
         agent = QLearningAgent(actions, seed=seed, **parameters)
         metrics: list[EpisodeMetrics] = []
+        start_time = time.perf_counter()
 
         try:
             for episode in range(episodes):
@@ -64,9 +71,12 @@ def train_across_seeds(
                 total_reward = 0.0
                 steps = 0
                 success = False
+                coins = 0
+                collision = False
+                timeout = False
 
                 for steps in range(1, max_steps + 1):
-                    action = agent.select_action(state)
+                    action = agent.select_action(state, explore=True)
                     next_state, reward, terminated, truncated, info = _step(
                         env, action
                     )
@@ -82,6 +92,9 @@ def train_across_seeds(
 
                     if terminated or truncated:
                         success = bool(info.get("success", terminated and not truncated))
+                        coins = int(info.get("coins", 0))
+                        collision = bool(info.get("collision", False))
+                        timeout = bool(info.get("timeout", truncated))
                         break
 
                 metrics.append(
@@ -90,6 +103,9 @@ def train_across_seeds(
                         reward=total_reward,
                         steps=steps,
                         success=success,
+                        coins=coins,
+                        collision=collision,
+                        timeout=timeout,
                     )
                 )
                 agent.decay_exploration()
@@ -98,9 +114,80 @@ def train_across_seeds(
             if callable(close):
                 close()
 
-        runs.append(SeedRun(seed=seed, metrics=metrics, q_table=agent.q_table))
+        elapsed = time.perf_counter() - start_time
+        agent.training_time = elapsed
+        agent.metadata = {
+            "algorithm": "q_learning",
+            "seed": seed,
+            "episodes": episodes,
+            "max_steps": max_steps,
+            "training_time": elapsed,
+            **parameters,
+        }
+        runs.append(
+            SeedRun(
+                seed=seed,
+                metrics=metrics,
+                q_table=agent.q_table,
+                training_time=elapsed,
+                agent=agent,
+            )
+        )
 
     return TrainingExperiment(parameters=parameters, runs=runs)
+
+
+def evaluate_frozen_policy(
+    agent: QLearningAgent,
+    env_factory: Callable[[], Any],
+    *,
+    episodes: int,
+    seed_start: int,
+    max_steps: int,
+) -> list[EpisodeMetrics]:
+    """Evaluate a frozen Q-learning policy (explore=False) on held-out episodes."""
+    if episodes <= 0:
+        raise ValueError("episodes must be positive")
+    env = env_factory()
+    results: list[EpisodeMetrics] = []
+    try:
+        for idx in range(episodes):
+            state, _ = _reset(env, seed_start + idx)
+            total_reward = 0.0
+            steps = 0
+            success = False
+            coins = 0
+            collision = False
+            timeout = False
+
+            for steps in range(1, max_steps + 1):
+                action = agent.select_action(state, explore=False)
+                next_state, reward, terminated, truncated, info = _step(env, action)
+                total_reward += reward
+                state = next_state
+                if terminated or truncated:
+                    success = bool(info.get("success", terminated and not truncated))
+                    coins = int(info.get("coins", 0))
+                    collision = bool(info.get("collision", False))
+                    timeout = bool(info.get("timeout", truncated))
+                    break
+
+            results.append(
+                EpisodeMetrics(
+                    episode=idx + 1,
+                    reward=total_reward,
+                    steps=steps,
+                    success=success,
+                    coins=coins,
+                    collision=collision,
+                    timeout=timeout,
+                )
+            )
+    finally:
+        close = getattr(env, "close", None)
+        if callable(close):
+            close()
+    return results
 
 
 def run_hyperparameter_search(
@@ -161,7 +248,10 @@ def _step(
         state, reward, terminated, truncated, info = result
     elif len(result) == 4:
         state, reward, done, info = result
-        terminated, truncated = bool(done), False
+        if not isinstance(info, Mapping):
+            raise TypeError("env.step() info must be a mapping")
+        truncated = bool(info.get("truncated", info.get("timeout", False)))
+        terminated = bool(info.get("terminated", bool(done) and not truncated))
     else:
         raise ValueError("env.step() must return 4 or 5 values")
 

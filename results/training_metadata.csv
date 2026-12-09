@@ -1,0 +1,16 @@
+algorithm,seed,training_time,episodes_or_iterations,hyperparameters,model_path
+value_iteration,42,0.0018177999882027507,22,"{""gamma"": 0.99, ""tolerance"": 1e-06}",models\value_iteration\seed_42.npz
+value_iteration,123,0.002860700013116002,22,"{""gamma"": 0.99, ""tolerance"": 1e-06}",models\value_iteration\seed_123.npz
+value_iteration,256,0.0016471000271849334,22,"{""gamma"": 0.99, ""tolerance"": 1e-06}",models\value_iteration\seed_256.npz
+value_iteration,512,0.0016048999968916178,22,"{""gamma"": 0.99, ""tolerance"": 1e-06}",models\value_iteration\seed_512.npz
+value_iteration,1024,0.0017628000350669026,22,"{""gamma"": 0.99, ""tolerance"": 1e-06}",models\value_iteration\seed_1024.npz
+q_learning,42,4.337351399997715,20000,"{""learning_rate"": 0.05, ""discount_factor"": 0.99, ""epsilon"": 1.0, ""epsilon_decay"": 0.999, ""min_epsilon"": 0.05}",models\q_learning\seed_42.npz
+q_learning,123,4.8787426999770105,20000,"{""learning_rate"": 0.05, ""discount_factor"": 0.99, ""epsilon"": 1.0, ""epsilon_decay"": 0.999, ""min_epsilon"": 0.05}",models\q_learning\seed_123.npz
+q_learning,256,3.061936700018123,20000,"{""learning_rate"": 0.05, ""discount_factor"": 0.99, ""epsilon"": 1.0, ""epsilon_decay"": 0.999, ""min_epsilon"": 0.05}",models\q_learning\seed_256.npz
+q_learning,512,3.0927171999937855,20000,"{""learning_rate"": 0.05, ""discount_factor"": 0.99, ""epsilon"": 1.0, ""epsilon_decay"": 0.999, ""min_epsilon"": 0.05}",models\q_learning\seed_512.npz
+q_learning,1024,2.928925200016238,20000,"{""learning_rate"": 0.05, ""discount_factor"": 0.99, ""epsilon"": 1.0, ""epsilon_decay"": 0.999, ""min_epsilon"": 0.05}",models\q_learning\seed_1024.npz
+reinforce,42,22.95312299998477,20000,"{""learning_rate"": 0.001, ""gamma"": 0.99, ""use_baseline"": true, ""entropy_coef"": 0.01}",models\reinforce\seed_42.npz
+reinforce,123,23.5059731999645,20000,"{""learning_rate"": 0.001, ""gamma"": 0.99, ""use_baseline"": true, ""entropy_coef"": 0.01}",models\reinforce\seed_123.npz
+reinforce,256,24.180359499994665,20000,"{""learning_rate"": 0.001, ""gamma"": 0.99, ""use_baseline"": true, ""entropy_coef"": 0.01}",models\reinforce\seed_256.npz
+reinforce,512,21.638397399976384,20000,"{""learning_rate"": 0.001, ""gamma"": 0.99, ""use_baseline"": true, ""entropy_coef"": 0.01}",models\reinforce\seed_512.npz
+reinforce,1024,21.72399760002736,20000,"{""learning_rate"": 0.001, ""gamma"": 0.99, ""use_baseline"": true, ""entropy_coef"": 0.01}",models\reinforce\seed_1024.npz

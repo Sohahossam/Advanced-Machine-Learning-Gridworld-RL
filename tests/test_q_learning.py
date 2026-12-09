@@ -7,12 +7,16 @@ from q_learning import (
     EpisodeMetrics,
     QLearningAgent,
     compare_algorithms,
+    compute_convergence_bands,
+    evaluate_frozen_policy,
+    summarize_between_seeds,
     train_across_seeds,
     write_comparison_csv,
     write_comparison_svg,
     write_convergence_csv,
     write_convergence_svg,
 )
+from environment import CoinMazeEnv
 
 
 class OneStepEnv:
@@ -122,6 +126,43 @@ class QLearningTests(unittest.TestCase):
         summary = compare_algorithms({"Q-learning": experiment})[0]
         self.assertEqual(summary.mean_reward, 2.0)
         self.assertEqual(summary.success_rate, 1.0)
+
+    def test_coin_maze_integration_and_frozen_evaluation(self):
+        experiment = train_across_seeds(
+            lambda: CoinMazeEnv(max_steps=50),
+            (0, 1, 2, 3),
+            episodes=25,
+            seeds=(42, 123),
+            max_steps=50,
+            agent_parameters={"learning_rate": 0.1, "discount_factor": 0.99},
+        )
+        self.assertEqual(len(experiment.runs), 2)
+        self.assertGreaterEqual(experiment.runs[0].training_time, 0.0)
+        between = summarize_between_seeds("q_learning", experiment)
+        self.assertEqual(between.n_seeds, 2)
+        bands = compute_convergence_bands(experiment)
+        self.assertEqual(len(bands), 25)
+
+        agent = experiment.runs[0].agent
+        self.assertIsNotNone(agent)
+        eval_metrics = evaluate_frozen_policy(
+            agent,
+            lambda: CoinMazeEnv(max_steps=50),
+            episodes=5,
+            seed_start=5000,
+            max_steps=50,
+        )
+        self.assertEqual(len(eval_metrics), 5)
+
+        with tempfile.TemporaryDirectory() as directory:
+            model_path = Path(directory) / "q_seed_42.npz"
+            agent.save(model_path)
+            loaded = QLearningAgent.load(model_path)
+            self.assertEqual(loaded.actions, (0, 1, 2, 3))
+            self.assertEqual(
+                loaded.select_action(0, explore=False),
+                agent.select_action(0, explore=False),
+            )
 
 
 if __name__ == "__main__":

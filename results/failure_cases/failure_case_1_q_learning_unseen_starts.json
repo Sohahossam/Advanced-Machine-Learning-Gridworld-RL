@@ -1,0 +1,86 @@
+{
+  "environment": "unseen_starts",
+  "algorithm": "q_learning",
+  "training_seed": 42,
+  "eval_seed": 21005,
+  "outcome": "collision",
+  "total_reward": -53.0,
+  "steps": 4,
+  "coins_collected": 0,
+  "trajectory": [
+    {
+      "step": 0,
+      "state_idx": 512,
+      "decoded": [
+        2,
+        4,
+        0,
+        0
+      ],
+      "action": null,
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "slipped": false
+    },
+    {
+      "step": 1,
+      "state_idx": 712,
+      "decoded": [
+        3,
+        4,
+        1,
+        0
+      ],
+      "action": "DOWN",
+      "executed_action": "DOWN",
+      "reward": -1.0,
+      "cumulative_reward": -1.0,
+      "slipped": false
+    },
+    {
+      "step": 2,
+      "state_idx": 912,
+      "decoded": [
+        4,
+        4,
+        2,
+        0
+      ],
+      "action": "DOWN",
+      "executed_action": "DOWN",
+      "reward": -1.0,
+      "cumulative_reward": -2.0,
+      "slipped": false
+    },
+    {
+      "step": 3,
+      "state_idx": 728,
+      "decoded": [
+        3,
+        4,
+        3,
+        0
+      ],
+      "action": "UP",
+      "executed_action": "UP",
+      "reward": -1.0,
+      "cumulative_reward": -3.0,
+      "slipped": false
+    },
+    {
+      "step": 4,
+      "state_idx": 704,
+      "decoded": [
+        3,
+        4,
+        0,
+        0
+      ],
+      "action": "LEFT",
+      "executed_action": "LEFT",
+      "reward": -50.0,
+      "cumulative_reward": -53.0,
+      "slipped": false
+    }
+  ]
+}

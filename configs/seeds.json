@@ -1,0 +1,9 @@
+{
+  "training_seeds": [42, 123, 256, 512, 1024],
+  "validation_seeds": [11, 22, 33],
+  "validation_episodes": 100,
+  "evaluation_seed_start": 10000,
+  "evaluation_episodes_per_policy": 400,
+  "robustness_seed_start": 20000,
+  "robustness_episodes_per_policy": 200
+}

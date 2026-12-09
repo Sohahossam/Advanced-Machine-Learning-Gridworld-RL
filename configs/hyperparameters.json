@@ -1,0 +1,27 @@
+{
+  "common": {
+    "gamma": 0.99,
+    "max_steps": 100
+  },
+  "value_iteration": {
+    "tolerance": 1e-06,
+    "max_iterations": 10000
+  },
+  "policy_iteration": {
+    "tolerance": 1e-06,
+    "max_iterations": 1000
+  },
+  "q_learning": {
+    "learning_rate": 0.05,
+    "epsilon": 1.0,
+    "epsilon_min": 0.05,
+    "epsilon_decay": 0.999,
+    "episodes": 20000
+  },
+  "reinforce": {
+    "learning_rate": 0.001,
+    "episodes": 20000,
+    "use_baseline": true,
+    "entropy_coef": 0.01
+  }
+}

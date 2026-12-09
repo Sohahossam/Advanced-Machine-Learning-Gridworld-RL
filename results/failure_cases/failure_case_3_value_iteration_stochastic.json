@@ -1,0 +1,191 @@
+{
+  "environment": "stochastic",
+  "algorithm": "value_iteration",
+  "training_seed": 42,
+  "eval_seed": 120009,
+  "outcome": "collision",
+  "total_reward": -50.0,
+  "steps": 11,
+  "coins_collected": 1,
+  "trajectory": [
+    {
+      "step": 0,
+      "state_idx": 0,
+      "decoded": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "action": null,
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "slipped": false
+    },
+    {
+      "step": 1,
+      "state_idx": 200,
+      "decoded": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "action": "DOWN",
+      "executed_action": "DOWN",
+      "reward": -1.0,
+      "cumulative_reward": -1.0,
+      "slipped": false
+    },
+    {
+      "step": 2,
+      "state_idx": 400,
+      "decoded": [
+        2,
+        0,
+        2,
+        0
+      ],
+      "action": "DOWN",
+      "executed_action": "DOWN",
+      "reward": -1.0,
+      "cumulative_reward": -2.0,
+      "slipped": false
+    },
+    {
+      "step": 3,
+      "state_idx": 440,
+      "decoded": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "action": "DOWN",
+      "executed_action": "RIGHT",
+      "reward": -1.0,
+      "cumulative_reward": -3.0,
+      "slipped": true
+    },
+    {
+      "step": 4,
+      "state_idx": 608,
+      "decoded": [
+        3,
+        1,
+        0,
+        0
+      ],
+      "action": "DOWN",
+      "executed_action": "DOWN",
+      "reward": -1.0,
+      "cumulative_reward": -4.0,
+      "slipped": false
+    },
+    {
+      "step": 5,
+      "state_idx": 586,
+      "decoded": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "action": "LEFT",
+      "executed_action": "LEFT",
+      "reward": 9.0,
+      "cumulative_reward": 5.0,
+      "slipped": false
+    },
+    {
+      "step": 6,
+      "state_idx": 626,
+      "decoded": [
+        3,
+        1,
+        2,
+        2
+      ],
+      "action": "DOWN",
+      "executed_action": "RIGHT",
+      "reward": -1.0,
+      "cumulative_reward": 4.0,
+      "slipped": true
+    },
+    {
+      "step": 7,
+      "state_idx": 666,
+      "decoded": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "action": "RIGHT",
+      "executed_action": "RIGHT",
+      "reward": -1.0,
+      "cumulative_reward": 3.0,
+      "slipped": false
+    },
+    {
+      "step": 8,
+      "state_idx": 834,
+      "decoded": [
+        4,
+        2,
+        0,
+        2
+      ],
+      "action": "DOWN",
+      "executed_action": "DOWN",
+      "reward": -1.0,
+      "cumulative_reward": 2.0,
+      "slipped": false
+    },
+    {
+      "step": 9,
+      "state_idx": 650,
+      "decoded": [
+        3,
+        2,
+        1,
+        2
+      ],
+      "action": "DOWN",
+      "executed_action": "UP",
+      "reward": -1.0,
+      "cumulative_reward": 1.0,
+      "slipped": true
+    },
+    {
+      "step": 10,
+      "state_idx": 466,
+      "decoded": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "action": "DOWN",
+      "executed_action": "UP",
+      "reward": -1.0,
+      "cumulative_reward": 0.0,
+      "slipped": true
+    },
+    {
+      "step": 11,
+      "state_idx": 506,
+      "decoded": [
+        2,
+        3,
+        3,
+        2
+      ],
+      "action": "DOWN",
+      "executed_action": "RIGHT",
+      "reward": -50.0,
+      "cumulative_reward": -50.0,
+      "slipped": true
+    }
+  ]
+}

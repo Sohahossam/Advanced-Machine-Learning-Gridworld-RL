@@ -1,0 +1,4 @@
+algorithm,total_episodes,mean_reward,std_reward,success_rate,mean_steps,std_steps,mean_coins,collision_rate,timeout_rate,n_seeds,between_seed_reward_std,between_seed_success_std,between_seed_steps_std,mean_training_time,std_training_time
+q_learning,2000,60.0,0.0,1.0,10.0,0.0,2.0,0.0,0.0,5,0.0,0.0,0.0,3.659934640000574,0.7947450554241746
+reinforce,2000,56.0,4.900204689908558,1.0,10.0,0.0,1.6,0.0,0.0,5,4.898979485566356,0.0,0.0,22.800370139989536,0.9934121240983947
+value_iteration,2000,60.0,0.0,1.0,10.0,0.0,2.0,0.0,0.0,5,0.0,0.0,0.0,0.0019386600120924412,0.00046735310268097884
