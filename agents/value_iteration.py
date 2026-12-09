@@ -29,10 +29,10 @@ def value_iteration(
     if max_iters <= 0:
         raise ValueError(f"max_iters must be positive, got {max_iters}")
 
+    start_time = time.perf_counter()
     nxt, rew, done = build_model(reward_config=reward_config)
     v_table = np.zeros(N_STATES, dtype=np.float64)
     deltas: list[float] = []
-    start_time = time.perf_counter()
 
     for _ in range(max_iters):
         q_table = rew + gamma * (~done) * v_table[nxt]
