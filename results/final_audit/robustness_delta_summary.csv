@@ -1,0 +1,10 @@
+algorithm,condition,baseline_mean_reward,variant_mean_reward,reward_change,reward_change_sd,baseline_success_pct,variant_success_pct,success_change_pp,success_change_sd_pp
+value_iteration,unseen_starts,60.0,61.317,1.3170000000000015,0.08997221793420332,100,100,0,0.0
+value_iteration,stochastic,60.0,39.272,-20.728,2.9084029122527024,100,86.7,-13.3,2.6832815729997477
+value_iteration,modified_rewards,60.0,44.0,-16.0,0.0,100,100,0,0.0
+q_learning,unseen_starts,60.0,-4.407,-64.407,7.867728865435058,100,70.0,-30.0,8.038967595406763
+q_learning,stochastic,60.0,39.821999999999996,-20.178,2.536364524274854,100,87.8,-12.2,2.588435821108957
+q_learning,modified_rewards,60.0,44.0,-16.0,0.0,100,100,0,0.0
+reinforce,unseen_starts,56.0,1.4370000000000005,-54.563,24.883593390023073,100,71.2,-28.799999999999997,13.80941707676323
+reinforce,stochastic,56.0,34.976,-21.024,4.7055650563986475,100,86.7,-13.3,4.5083256315399405
+reinforce,modified_rewards,56.0,43.2,-12.8,4.381780460041329,100,100,0,0.0

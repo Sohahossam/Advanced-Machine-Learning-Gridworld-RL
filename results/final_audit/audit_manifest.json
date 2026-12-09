@@ -1,0 +1,36 @@
+{
+  "episodes": 15000,
+  "ignored_duplicate_baseline_rows_from_variants": 0,
+  "training_seeds": [
+    42,
+    123,
+    256,
+    512,
+    1024
+  ],
+  "minimum_per_group": 100,
+  "groups": 60,
+  "input_sha256": {
+    "results\\evaluation_raw.csv": "01b341772ae267c6c8c3150e93c3b850d6f9ce44b1e8289928e0420a7bf3e52e",
+    "results\\robustness_raw.csv": "e5a71645368f9cf6d6dd2f639dd089b6fab9f5458409c2eceb86e1d5da4382c7"
+  },
+  "model_sha256": {
+    "models\\q_learning\\seed_1024.npz": "361a7548a322929aaedcae2d434f352dbb65e0aef12d1fc8b6a80b11b57b93c6",
+    "models\\q_learning\\seed_123.npz": "e280f5eff1547a803c5cb4d4ccd20c97865aa9288f02582f24102f283b2aaf8d",
+    "models\\q_learning\\seed_256.npz": "22df1cb2dd7bf8d0d1b75eb21d6390d1c8eb00a9dea276a9b1eb4905b9749007",
+    "models\\q_learning\\seed_42.npz": "fff656aee86020681a07e18b015ccf817b033b9a7e8a90d521468faf42db6557",
+    "models\\q_learning\\seed_512.npz": "6272576800119935289e8d2bf0b06c386f8e073ff57e7294865d12d09d68d686",
+    "models\\reinforce\\seed_1024.npz": "5798e5078adc7fc95fdb7ee8a3cdb530a55aa900f6df7a2f2b1ce78fd18bae71",
+    "models\\reinforce\\seed_123.npz": "eda7f6d729bdcd8d47d9ff8821e10b0683ac1dde6d66dca88b379e4f7c83e7fb",
+    "models\\reinforce\\seed_256.npz": "bb94f91ef275020da6001d00a8adc9b64e2be568f8d5e5ac77a3cd998a4722b7",
+    "models\\reinforce\\seed_42.npz": "1622d72d7cb477d1677976d792563a9b2eaf2044efea30adfea9e0e721c859ae",
+    "models\\reinforce\\seed_512.npz": "c2ba70527ca343a4cbaa84e933d88f19e43999bab2d3a06a8a4388a6bda657a5",
+    "models\\value_iteration\\seed_1024.npz": "51b2786277a0eaf04107012b432e257a9d6caee1bde46a52b6ab5cc95eee2208",
+    "models\\value_iteration\\seed_123.npz": "64bafe3ceec6976839f07e980c1742424146c917338e2b7847ff395509eae6ab",
+    "models\\value_iteration\\seed_256.npz": "24885cd9cb6ebd920109f25d39f7001d55a3b21493dd7ba463eb4566673578dd",
+    "models\\value_iteration\\seed_42.npz": "772ba2e3601ace12e5a1d4aef61e510ac8946b2558c5dfd30c97989b0d88267e",
+    "models\\value_iteration\\seed_512.npz": "8db1e80b1f0174bbe7e7f836fabbe512831835585ac6b419185be33723e326eb"
+  },
+  "model_check": "presence, nonempty, SHA-256 only; not loading or replay",
+  "limitations": "Checks coverage and CSV statistics; does not establish policy freezing, independence, correct environment behavior, or model validity."
+}

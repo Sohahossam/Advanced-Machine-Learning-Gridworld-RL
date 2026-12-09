@@ -33,7 +33,7 @@ pip install -r requirements.txt
 python -m pytest tests/ -v
 
 # Validate hyperparameters (independent validation seeds)
-python -m experiments.validate
+python -m experiments.validate --episodes 4000
 
 # Train all agents across 5 seeds (generates 15 saved policies in models/)
 python -m experiments.train_all
@@ -77,3 +77,27 @@ python main.py
 1. **Exact Global Planning vs. On-Trajectory Learning**: Value Iteration solves all 1,152 Markov states in 22 iterations (~2 ms), achieving 100% success even from unseen starting positions. Tabular Q-learning and REINFORCE match optimal reward on the original fixed-start task, but degrade on `unseen_starts` (`70.0%` and `71.2%`) when initialized in states rarely visited during fixed-start training (leading to obstacle collisions or looping timeouts, saved in `results/failure_cases/`).
 2. **Sensitivity to Stochastic Slip**: Under 20% action-slip noise, deterministic policies trained on the deterministic MDP drop to ~87% success because optimal paths pass adjacent to moving patrol corridors.
 3. **Preserved `q_learning` Package**: The original `q_learning` API (`train_across_seeds`, `run_hyperparameter_search`, `compare_algorithms`, CSV/SVG exports) is preserved and extended with `.npz` persistence, frozen evaluation, truncation vs. termination handling, and between-seed convergence bands.
+
+<!-- final-verification:start -->
+## Final verification and reproducibility
+
+Run the additional audit on the existing held-out episode records:
+
+```bash
+python -m pytest tests/ -v
+python -m experiments.final_audit
+python -m experiments.final_evidence
+```
+
+See [final verification instructions](FINAL_ADDON_README.md) and the generated
+[results addendum](docs/final_results_addendum.md) after executing these commands.
+The additional audit reports means and sample standard deviations across independent
+training seeds, paired robustness changes in return and success percentage points,
+and coverage of each method, seed and condition. It does not itself establish
+held-out independence or in-memory policy immutability.
+
+Value Iteration uses a known transition model, unlike the two model-free methods.
+Timing comparisons must identify whether model construction and policy extraction
+are included. A changed reward schedule alters the numerical return scale and is
+not by itself evidence of degraded navigation.
+<!-- final-verification:end -->

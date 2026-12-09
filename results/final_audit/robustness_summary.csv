@@ -1,0 +1,13 @@
+algorithm,condition,training_runs,episodes,mean_reward,reward_sd,success_pct,success_sd_pp
+value_iteration,original,5,2000,60.0,0.0,100,0.0
+value_iteration,unseen_starts,5,1000,61.317,0.08997221793420332,100,0.0
+value_iteration,stochastic,5,1000,39.272,2.9084029122527024,86.7,2.6832815729997477
+value_iteration,modified_rewards,5,1000,44.0,0.0,100,0.0
+q_learning,original,5,2000,60.0,0.0,100,0.0
+q_learning,unseen_starts,5,1000,-4.407,7.867728865435057,70.0,8.038967595406763
+q_learning,stochastic,5,1000,39.821999999999996,2.536364524274854,87.8,2.588435821108957
+q_learning,modified_rewards,5,1000,44.0,0.0,100,0.0
+reinforce,original,5,2000,56.0,5.477225575051661,100,0.0
+reinforce,unseen_starts,5,1000,1.4370000000000005,22.137371569362067,71.2,13.80941707676323
+reinforce,stochastic,5,1000,34.976,7.471769703356762,86.7,4.5083256315399405
+reinforce,modified_rewards,5,1000,43.2,1.0954451150103321,100,0.0
